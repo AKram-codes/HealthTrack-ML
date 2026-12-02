@@ -16,7 +16,7 @@ export function SymptomForm({ symptoms, suggestions, loading, error, onAdd, onRe
   const popularSymptoms = ['sneezing', 'itchy eyes', 'runny nose', 'cough', 'headache']
   const filteredSuggestions = useMemo(() => suggestions.filter((suggestion) =>
     suggestion.includes(query.trim().toLowerCase()) && !symptoms.includes(suggestion),
-  ).slice(0, 8), [query, suggestions, symptoms])
+  ), [query, suggestions, symptoms])
 
   function addTypedSymptom() {
     const normalized = query.trim().toLowerCase()
@@ -44,13 +44,11 @@ export function SymptomForm({ symptoms, suggestions, loading, error, onAdd, onRe
         />
         {query && <button type="button" className="clear-input" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
       </div>
-      {query && filteredSuggestions.length > 0 && (
+      {query && (
         <div className="suggestion-list" role="listbox" aria-label="Symptom suggestions">
-          {filteredSuggestions.map((suggestion) => (
-            <button key={suggestion} type="button" role="option" onClick={() => { onAdd(suggestion); setQuery('') }}>
-              <Plus size={15} /> {suggestion}
-            </button>
-          ))}
+          {filteredSuggestions.length > 0 ? filteredSuggestions.map((suggestion) => (
+            <button key={suggestion} type="button" role="option" onClick={() => { onAdd(suggestion); setQuery('') }}><Plus size={15} /> {suggestion}</button>
+          )) : <span className="no-suggestions">No supported symptoms match that search.</span>}
         </div>
       )}
       <div className="quick-picks">

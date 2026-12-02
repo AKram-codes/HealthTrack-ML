@@ -38,7 +38,7 @@ export function ResultsView({ symptoms, predictions, saved, onSave, onBack }: Re
         <aside className="results-side">
           <div className="side-card symptoms-card"><div className="side-card-title"><Clock3 size={17} /><span>Symptoms reviewed</span></div><div className="reviewed-chips">{symptoms.map((symptom) => <span key={symptom}>{symptom}</span>)}</div></div>
           <button className={`save-button ${saved ? 'saved' : ''}`} type="button" onClick={onSave} disabled={saved}>{saved ? <><CheckCircle2 size={18} /> Results saved locally</> : <><Bookmark size={18} /> Save these results</>}</button>
-          <div className="side-card next-step"><div className="next-icon"><RotateCcw size={18} /></div><div><strong>Keep exploring</strong><p>Try another combination of symptoms to compare the model&apos;s output.</p></div></div>
+          <button className="side-card next-step next-step-button" type="button" onClick={onBack}><div className="next-icon"><RotateCcw size={18} /></div><div><strong>Keep exploring</strong><p>Try another combination of symptoms to compare the model&apos;s output.</p></div></button>
         </aside>
       </section>
     </main>

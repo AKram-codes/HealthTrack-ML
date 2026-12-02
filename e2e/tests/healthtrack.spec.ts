@@ -23,6 +23,17 @@ test('completes a real trained-model analysis and saves results', async ({ page 
   await page.reload()
   await expect(page.getByText('Results saved locally')).toBeVisible()
   await expect(page.getByText('Seasonal Allergies')).toBeVisible()
+  await page.getByRole('button', { name: /keep exploring/i }).click()
+  await expect(page.getByRole('heading', { name: 'Tell us how you feel' })).toBeVisible()
+  await page.getByRole('button', { name: /saved results/i }).click()
+  await expect(page.getByRole('heading', { name: 'Your saved results' })).toBeVisible()
+  await expect(page.getByText('Seasonal Allergies')).toBeVisible()
+})
+
+test('shows all supported matches while typing a symptom search', async ({ page }) => {
+  await page.getByPlaceholder('Search or type a symptom').fill('s')
+  await expect(page.getByRole('option', { name: 'sound sensitivity' })).toBeVisible()
+  await expect(page.getByRole('option', { name: 'shortness of breath' })).toBeVisible()
 })
 
 test('displays the exact prediction failure message', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/App'
@@ -31,6 +31,13 @@ describe('HealthTrack AI workflow', () => {
     expect(screen.queryByRole('button', { name: 'Remove sneezing' })).not.toBeInTheDocument()
   })
 
+  it('shows every matching supported symptom while typing', async () => {
+    render(<App />)
+    await userEvent.type(screen.getByPlaceholderText('Search or type a symptom'), 's')
+    expect(screen.getByRole('option', { name: 'sound sensitivity' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'shortness of breath' })).toBeInTheDocument()
+  })
+
   it('renders results from the API and saves them', async () => {
     vi.spyOn(global, 'fetch').mockResolvedValue(new Response(JSON.stringify(predictionResponse), { status: 200 }))
     render(<App />)
@@ -41,6 +48,11 @@ describe('HealthTrack AI workflow', () => {
     await userEvent.click(screen.getByRole('button', { name: /save these results/i }))
     expect(screen.getByText('Results saved locally')).toBeInTheDocument()
     expect(localStorage.getItem('healthtrack-saved-result')).toContain('Seasonal Allergies')
+    await userEvent.click(screen.getByRole('button', { name: /keep exploring/i }))
+    expect(screen.getByRole('heading', { name: 'Tell us how you feel' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /saved results/i }))
+    expect(screen.getByRole('heading', { name: 'Your saved results' })).toBeInTheDocument()
+    expect(screen.getByText('Seasonal Allergies')).toBeInTheDocument()
   })
 
   it('shows the required prediction failure message', async () => {
